@@ -77,6 +77,18 @@ input[type=file]{display:none}
 .bucket-note-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:9px 14px;margin-bottom:0.9rem;font-size:12px;color:#1e3a8a}
 .bucket-note-row .bucket-item{font-weight:600;margin-right:18px;display:inline-block}
 .bucket-note-row .bucket-item:last-child{margin-right:0}
+.offset-row{border-radius:8px;padding:12px 16px;margin-bottom:0.9rem;font-size:12px}
+.offset-row.has{background:#faf5ff;border:1.5px solid #c084fc;color:#581c87}
+.offset-row.none{background:#fff;border:1px solid #e5e5e5;color:#888;padding:9px 14px}
+.offset-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.offset-flag{font-weight:700;font-size:15px;white-space:nowrap}
+.offset-big{font-size:22px;font-weight:700;color:#7e22ce;font-variant-numeric:tabular-nums}
+.offset-count{font-size:12px;color:#9333ea}
+.offset-calc{margin-top:6px;font-size:12px;color:#6b21a8;font-variant-numeric:tabular-nums;line-height:1.7}
+.offset-calc .op{color:#c084fc;margin:0 6px}
+.offset-calc .k{color:#9333ea;font-size:11px;margin-right:3px}
+.offset-calc .pay{font-weight:700;color:#1a1a1a}
+.offset-amt{color:#7e22ce;font-weight:700}
 .display-col-badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
 .stat{background:#fff;border-radius:8px;padding:12px 14px;border:1px solid #e5e5e5}
 .stat-label{font-size:10px;color:#888;margin-bottom:5px;font-weight:500;text-transform:uppercase;letter-spacing:0.04em}
@@ -126,6 +138,15 @@ input[type=file]{display:none}
 .reason-other{width:100%;border:1px solid #e0e0e0;border-radius:4px;padding:5px 8px;font-size:12px;font-family:inherit;background:transparent;resize:none;overflow:hidden;min-height:28px;transition:border-color 0.1s}
 .reason-other:focus{outline:none;border-color:#888;background:#fff}
 .reason-dash{color:#ccc;font-size:12px}
+.guess-line{display:flex;align-items:center;gap:6px;font-size:11px;min-width:0}
+.guess-tag{flex-shrink:0;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px}
+.guess-tag.hi{background:#dbeafe;color:#1e40af}
+.guess-tag.lo{background:#f3f4f6;color:#6b7280}
+.guess-basis{flex:1;color:#6b7280;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.guess-ok{flex-shrink:0;font-size:11px;font-family:inherit;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;border-radius:4px;padding:1px 8px;cursor:pointer}
+.guess-ok:hover{background:#dbeafe}
+.reason-select.guessed{border-style:dashed;border-color:#93c5fd;color:#1d4ed8}
+.guess-count{font-size:12px;color:#1d4ed8;font-weight:600;margin-left:auto}
 
 /* ヘルプボタン */
 .btn-help{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:6px;padding:5px 13px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.1s}
@@ -178,6 +199,10 @@ input[type=file]{display:none}
   .pr-sum-val.c-slip{color:#d97706}
   .pr-sum-val.c-amount{color:#1a1a1a;font-size:12px}
   .pr-bucket-row{font-size:7.5px;color:#666;background:#f8f8f8;border:1px solid #e5e5e5;border-radius:4px;padding:5px 10px;margin-bottom:10px;line-height:1.8}
+  .pr-offset-row{font-size:8.5px;color:#581c87;background:#faf5ff!important;border:1.2px solid #c084fc;border-radius:4px;padding:6px 10px;margin-bottom:8px;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pr-offset-row b{font-size:10px}
+  .pr-offset-none{font-size:8px;color:#666;border:1px solid #e5e5e5;border-radius:4px;padding:4px 10px;margin-bottom:8px}
+  .offset-amt{color:#7e22ce;font-weight:700}
   .pr-section-title{font-size:10px;font-weight:700;margin-bottom:6px;padding-bottom:3px;border-bottom:1.5px solid #1a1a1a}
   .pr-tbl{width:100%;border-collapse:collapse;font-size:9.5px;table-layout:auto}
   .pr-tbl th{background:#f0f0f0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:5px 8px;text-align:left;font-size:8px;font-weight:700;color:#444;border:0.5px solid #ccc;white-space:nowrap}
@@ -250,7 +275,7 @@ input[type=file]{display:none}
         </div>
         <div class="help-step">
           <div class="help-step-num">5</div>
-          <div class="help-step-text">差異のある行の<b>要因をプルダウンで選択</b>。「その他」選択時のみテキスト入力欄が表示される。</div>
+          <div class="help-step-text">差異のある行には<b>要因の推測</b>が自動で入る（青い点線＝未確認）。合っていれば<b>「✓ 確定」</b>、違えばプルダウンで選び直す。「推測」はCSVに根拠がある確度の高いもの、「推測（目安）」は番号帯や日付から推し量ったもの。未確認のまま印刷すると「（推測・未確認）」と付く。「その他」選択時のみテキスト入力欄が表示される。</div>
         </div>
         <div class="help-step">
           <div class="help-step-num">6</div>
@@ -267,6 +292,7 @@ input[type=file]{display:none}
         <table class="help-table">
           <tr><th style="width:110px">表示</th><th>意味</th></tr>
           <tr><td><span class="badge-s bs-matched">一致</span></td><td>請求・送り状データ両方に存在（正常）</td></tr>
+          <tr><td><span class="badge-s bs-matched">問題なし</span></td><td>送り状は無いが問題ない請求行（西濃の燃料サーチャージなど）。要因欄に自動記入され、一致の件数に含まれる</td></tr>
           <tr><td><span class="badge-s bs-bill">請求のみ</span></td><td>請求データにあるが送り状データにない</td></tr>
           <tr><td><span class="badge-s bs-slip">送り状のみ</span></td><td>送り状データにあるが請求データにない</td></tr>
         </table>
@@ -289,6 +315,7 @@ input[type=file]{display:none}
           ・文字コードは Shift-JIS／UTF-8 を自動判定。カンマ区切り前提。<br>
           ・金額・出荷日は請求CSVから自動検出。該当列がない場合は「—」表示。<br>
           ・消費税はヤマト・西濃が税抜CSVのため10%を自動加算して概算表示。佐川は税込の最終請求額を使用。<br>
+          ・<b>西濃の運賃相殺</b>：請求CSVの「備考3」に金額がある行は、破損賠償金がその分だけ運賃から差し引かれています（「運賃」列は相殺後）。結果画面の上部に相殺の有無・相殺額・送金額を表示します。freeeでは賠償金取引の＋更新で運賃として計上してください。<br>
           ・データはページリロードで消去。タブをまたいで各社のデータは独立して保持されます。
         </div>
       </div>
@@ -385,6 +412,15 @@ const CARRIERS = {
     // 運賃保険料の算出根拠を明示するため、内消費税対象外の金額をテーブルにも表示する
     displayCols: [
       { label: '内消費税対象外', keys: ['内消費税対象外','消費税対象外','非課税対象額','非課税'], isAmount: true, onlyShowIfNonzero: true },
+      { label: '運賃相殺額', keys: ['備考3'], isAmount: true, onlyShowIfNonzero: true, offsetCol: true },
+    ],
+    // 破損賠償金との運賃相殺：「備考3」に数値（全角可）がある行は、その金額（税抜）が運賃から差し引かれている。
+    // 「運賃」列は相殺後の金額なので、請求合計（＝送金額）はすでに相殺済み。
+    // freeeでは賠償金取引（未収入金）の＋更新で「運賃／○/○運賃相殺分」として計上している。
+    offset: { keys: ['備考3'], label: '運賃相殺（破損賠償金）' },
+    // 送り状が無くても問題ない請求行：備考欄にこの文字がある行は「問題なし」扱いにし、要因欄に自動記入する
+    autoOkRules: [
+      { keys: ['備考1','備考2','備考3'], contains: '燃料サーチャージ', note: '燃料サーチャージ' },
     ],
   },
 };
@@ -473,6 +509,7 @@ function buildPanel(id) {
       <button class="btn btn-ghost" onclick="doReset('${id}')">リセット</button>
     </div>
     <div id="results-${id}" style="display:none">
+      ${c.offset ? `<div class="offset-row none" id="offset-note-${id}"></div>` : ''}
       ${c.taxRate ? `
       <div class="tax-note-row" id="tax-note-${id}" style="display:none">
         <span>🧾 消費税込み概算合計：</span>
@@ -498,6 +535,8 @@ function buildPanel(id) {
         <button class="filter-btn" id="fb-diff-${id}" onclick="setFilter('${id}','diff')">差異のみ <span class="filter-count" id="fc-diff-${id}"></span></button>
         <button class="filter-btn" id="fb-only-bill-${id}" onclick="setFilter('${id}','only-bill')">請求のみ <span class="filter-count" id="fc-only-bill-${id}"></span></button>
         <button class="filter-btn" id="fb-only-slip-${id}" onclick="setFilter('${id}','only-slip')">送り状のみ <span class="filter-count" id="fc-only-slip-${id}"></span></button>
+        ${c.offset ? `<button class="filter-btn" id="fb-offset-${id}" onclick="setFilter('${id}','offset')">相殺あり <span class="filter-count" id="fc-offset-${id}"></span></button>` : ''}
+        <span class="guess-count" id="guess-count-${id}"></span>
       </div>
       <div class="table-wrap">
         <table class="tbl">
@@ -653,7 +692,8 @@ function normalize(v) { return String(v).replace(/-/g, '').trim(); }
 
 function parseAmount(v) {
   if (v === undefined || v === null) return null;
-  const cleaned = String(v).replace(/[¥￥,、\s]/g, '').replace(/円$/, '').trim();
+  // 全角数字（例：「１００」）も読めるようにNFKC正規化してから数値化する
+  const cleaned = String(v).normalize('NFKC').replace(/[¥￥,、\s]/g, '').replace(/円$/, '').trim();
   if (cleaned === '' || isNaN(Number(cleaned))) return null;
   return Number(cleaned);
 }
@@ -711,6 +751,10 @@ function doMatch(id) {
         return { ...b, colIdx: findColIndex(rows[0], b.keys) };
       });
     const displayColDefs = (carrier.displayCols || []).map(dc => ({ ...dc, colIdx: findColIndex(rows[0], dc.keys) }));
+    const offsetIdx = carrier.offset ? findColIndex(rows[0], carrier.offset.keys) : -1;
+    const autoOkDefs = (carrier.autoOkRules || []).map(r => ({
+      ...r, colIdxs: r.keys.map(k => findColIndex(rows[0], [k])).filter(ix => ix >= 0)
+    }));
     const dateIdx = findColIndex(rows[0], carrier.dateKeys);
     let monthIdx = -1, dayIdx = -1;
     if (dateIdx < 0 && carrier.dateMonthKeys && carrier.dateDayKeys) {
@@ -764,7 +808,16 @@ function doMatch(id) {
           const d = (rows[i][dayIdx] || '').trim();
           if (m || d) shipDate = `${m}/${d}`;
         }
-        billMap.set(norm, { raw, amount, exempt, buckets, displayValues, shipDate });
+        // 運賃相殺額（「燃料サーチャージ」などの文字は数値でないので0扱い）
+        const offsetAmt = offsetIdx >= 0 ? (parseAmount(rows[i][offsetIdx]) || 0) : 0;
+        let autoNote = '';
+        for (const r of autoOkDefs) {
+          if (r.colIdxs.some(ix => String(rows[i][ix] || '').normalize('NFKC').includes(r.contains.normalize('NFKC')))) { autoNote = r.note; break; }
+        }
+        // 要因の推測用に、行の全列を「見出し→値」で持っておく
+        const cols = {};
+        rows[0].forEach((h, ci) => { cols[String(h).trim()] = String(rows[i][ci] || '').trim(); });
+        billMap.set(norm, { raw, amount, exempt, buckets, displayValues, shipDate, offsetAmt, autoNote, cols });
       }
     }
   }
@@ -780,7 +833,11 @@ function doMatch(id) {
       const raw = rows[i][idx];
       if (!raw || raw === '') continue;
       const norm = normalize(raw);
-      if (!slipMap.has(norm)) slipMap.set(norm, raw);
+      if (!slipMap.has(norm)) {
+        const cols = {};
+        rows[0].forEach((h, ci) => { cols[String(h).trim()] = String(rows[i][ci] || '').trim(); });
+        slipMap.set(norm, { raw, cols });
+      }
     }
   }
 
@@ -797,12 +854,28 @@ function doMatch(id) {
       billBuckets: billEntry ? billEntry.buckets : {},
       billDisplay: billEntry ? billEntry.displayValues : {},
       billShipDate: billEntry ? billEntry.shipDate : '',
-      slipRaw: slipMap.get(norm) || '',
-      status: inBill && inSlip ? 'matched' : inBill ? 'only-bill' : 'only-slip',
+      billOffset: billEntry ? (billEntry.offsetAmt || 0) : 0,
+      slipRaw: inSlip ? slipMap.get(norm).raw : '',
+      billCols: billEntry ? billEntry.cols : null,
+      slipCols: inSlip ? slipMap.get(norm).cols : null,
+      // 燃料サーチャージなど送り状が無くて当然の行は「問題なし」（一致側）として扱う
+      autoNote: billEntry ? (billEntry.autoNote || '') : '',
+      status: inBill && inSlip ? 'matched' : (inBill && billEntry.autoNote) ? 'matched' : inBill ? 'only-bill' : 'only-slip',
       reason: '',
       reasonOther: ''
     });
   }
+  // 画面表示も差異のある行を上に：請求のみ → 送り状のみ → 一致（同じ状態の中は元の順番のまま）
+  const statusOrder = { 'only-bill': 0, 'only-slip': 1, 'matched': 2 };
+  s.rows.sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
+
+  // 差異のある行に、要因の推測を入れておく（確認するまで「推測」表示）
+  const guessCtx = buildGuessContext(s.rows);
+  s.rows.forEach(r => {
+    if (r.status === 'matched') return;
+    const g = guessReason(r, guessCtx);
+    if (g) { r.reason = g.reason; r.reasonOther = g.other || ''; r.guess = g; r.guessPending = true; }
+  });
 
   const matched  = s.rows.filter(r => r.status === 'matched').length;
   const onlyBill = s.rows.filter(r => r.status === 'only-bill').length;
@@ -842,6 +915,30 @@ function doMatch(id) {
       taxNoteEl.style.display = 'none';
     }
   }
+
+  // 運賃相殺（破損賠償金）の有無と送金額
+  s.offsetTotal = s.rows.reduce((sum, r) => sum + (r.billOffset || 0), 0);
+  s.offsetCount = s.rows.filter(r => r.billOffset > 0).length;
+  const offsetEl = document.getElementById('offset-note-' + id);
+  if (offsetEl) {
+    if (s.offsetTotal > 0) {
+      offsetEl.className = 'offset-row has';
+      offsetEl.innerHTML = `
+        <div class="offset-head">
+          <span class="offset-flag">⚠ 運賃相殺あり（破損賠償金）</span>
+          <span class="offset-big">${esc(formatYen(s.offsetTotal))}</span>
+          <span class="offset-count">${s.offsetCount}件</span>
+        </div>
+        <div class="offset-calc">
+          <span class="k">相殺前（税抜）</span>${esc(formatYen(amountSum + s.offsetTotal))}<span class="op">−</span><span class="k">相殺</span>${esc(formatYen(s.offsetTotal))}<span class="op">＝</span><span class="k">請求（税抜）</span>${esc(formatYen(amountSum))}<span class="op">→</span><span class="k">送金額（税込）</span><span class="pay">${esc(formatYen(s.estimatedTaxedTotal))}</span>
+        </div>`;
+    } else {
+      offsetEl.className = 'offset-row none';
+      offsetEl.innerHTML = `✓ 運賃相殺（破損賠償金）：なし　／　送金額（税込概算）：${esc(formatYen(s.estimatedTaxedTotal) || '—')}`;
+    }
+  }
+  const fcOffset = document.getElementById('fc-offset-' + id);
+  if (fcOffset) fcOffset.textContent = s.offsetCount;
 
   // 仕訳計上用の内訳（運賃保険料・EMSなど）を集計
   s.bucketTotals = {};
@@ -901,8 +998,9 @@ function changePage(id, delta) {
 }
 
 function updateFilterBtns(id) {
-  ['all','matched','diff','only-bill','only-slip'].forEach(f => {
-    document.getElementById('fb-' + f + '-' + id).classList.toggle('active', states[id].filter === f);
+  ['all','matched','diff','only-bill','only-slip','offset'].forEach(f => {
+    const el = document.getElementById('fb-' + f + '-' + id);
+    if (el) el.classList.toggle('active', states[id].filter === f);
   });
 }
 
@@ -910,11 +1008,13 @@ function renderTable(id) {
   const s = states[id];
   const carrier = CARRIERS[id];
   const tbody = document.getElementById('tbody-' + id);
+  updateGuessCount(id);
   let visible = s.rows;
   if (s.filter === 'matched')    visible = s.rows.filter(r => r.status === 'matched');
   else if (s.filter === 'diff')  visible = s.rows.filter(r => r.status !== 'matched');
   else if (s.filter === 'only-bill') visible = s.rows.filter(r => r.status === 'only-bill');
   else if (s.filter === 'only-slip') visible = s.rows.filter(r => r.status === 'only-slip');
+  else if (s.filter === 'offset') visible = s.rows.filter(r => r.billOffset > 0);
 
   const colCount = 6 + (carrier.displayCols || []).length;
   const pagBar = document.getElementById('pagination-' + id);
@@ -948,7 +1048,8 @@ function renderTable(id) {
     const tr = document.createElement('tr');
     tr.className = 'row-' + row.status;
     let badge = '';
-    if (row.status === 'matched')      badge = '<span class="status-badge badge-matched">一致</span>';
+    if (row.status === 'matched' && row.autoNote) badge = '<span class="status-badge badge-matched">問題なし</span>';
+    else if (row.status === 'matched')      badge = '<span class="status-badge badge-matched">一致</span>';
     else if (row.status === 'only-bill') badge = '<span class="status-badge badge-only-bill">請求のみ</span>';
     else badge = '<span class="status-badge badge-only-slip">送り状のみ</span>';
 
@@ -958,18 +1059,27 @@ function renderTable(id) {
       : `<td class="amount-cell na">—</td>`;
 
     let reasonCell;
-    if (row.status === 'matched') {
+    if (row.status === 'matched' && row.autoNote) {
+      reasonCell = `<td style="font-size:12px;color:#166534;font-weight:500">${esc(row.autoNote)}</td>`;
+    } else if (row.status === 'matched') {
       reasonCell = `<td><span class="reason-dash">—</span></td>`;
     } else {
-      const opts = ['', '着払', '手書き伝票', 'ﾁｬｰﾀｰ', 'EMS', '出荷無し', 'その他'].map(v => {
+      const opts = ['', '着払', '手書き伝票', 'ﾁｬｰﾀｰ', 'EMS', '館内配送料', '返送', '出荷無し', 'その他'].map(v => {
         const label = v === '' ? '要因を選択…' : v;
         return `<option value="${v}"${row.reason===v?' selected':''}>${label}</option>`;
       }).join('');
       const otherVisible = row.reason === 'その他';
+      const guessLine = row.guessPending && row.guess ? `
+            <div class="guess-line">
+              <span class="guess-tag ${row.guess.level === '高' ? 'hi' : 'lo'}">推測${row.guess.level === '高' ? '' : '（目安）'}</span>
+              <span class="guess-basis" title="${esc(row.guess.basis)}">${esc(row.guess.basis)}</span>
+              <button class="guess-ok" onclick="confirmGuess('${id}',${gi})" title="この要因で確定">✓ 確定</button>
+            </div>` : '';
       reasonCell = `
         <td>
           <div class="reason-wrap">
-            <select class="reason-select" onchange="setReason('${id}',${gi},this.value)">${opts}</select>
+            ${guessLine}
+            <select class="reason-select${row.guessPending ? ' guessed' : ''}" onchange="setReason('${id}',${gi},this.value)">${opts}</select>
             <input type="text" class="reason-other" id="reason-other-${id}-${gi}"
               style="display:${otherVisible?'block':'none'}"
               placeholder="理由を入力…" autocomplete="off"
@@ -1002,18 +1112,125 @@ function renderTable(id) {
   });
 }
 
+/* ── 差異の要因の推測 ──
+   確度「高」：CSVに根拠がはっきりある（元着区分＝着、税区分＝非課税、チャーター等の文字）
+   確度「目安」：番号の並びや日付から推し量ったもの（手書き伝票・出荷無し・翌月請求） */
+function toMMDD(v) {
+  const s = String(v || '').normalize('NFKC').trim();
+  let m = s.match(/^(\d{4})(\d{2})(\d{2})$/) || s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+  if (m) return parseInt(m[2], 10) * 100 + parseInt(m[3], 10);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})$/);
+  if (m) return parseInt(m[1], 10) * 100 + parseInt(m[2], 10);
+  return null;
+}
+function pickCol(cols, keywords) {
+  if (!cols) return null;
+  for (const kw of keywords) {
+    const h = Object.keys(cols).find(k => k.replace(/\s/g, '').includes(kw));
+    if (h !== undefined) return { header: h, value: cols[h] };
+  }
+  return null;
+}
+function anyCellIncludes(cols, words) {
+  if (!cols) return null;
+  for (const [h, v] of Object.entries(cols)) {
+    const n = v.normalize('NFKC');
+    for (const w of words) if (n.includes(w.normalize('NFKC'))) return { header: h, value: v };
+  }
+  return null;
+}
+function buildGuessContext(rows) {
+  // 送り状CSVにある伝票番号の「番号帯」（先頭6桁）と、請求CSVの最終出荷日
+  const slipPrefixes = new Set(rows.filter(r => r.slipRaw).map(r => r.norm.slice(0, 6)));
+  const billDates = rows.filter(r => !r.autoNote).map(r => toMMDD(r.billShipDate)).filter(d => d !== null);
+  // 請求CSVで一番多い出荷月（＝請求対象月）
+  const monthCount = {};
+  billDates.forEach(d => { const m = Math.floor(d / 100); monthCount[m] = (monthCount[m] || 0) + 1; });
+  const mainMonth = Object.keys(monthCount).length ? Number(Object.entries(monthCount).sort((a, b) => b[1] - a[1])[0][0]) : null;
+  return { slipPrefixes, billMaxDate: billDates.length ? Math.max(...billDates) : null, mainMonth };
+}
+function guessReason(r, ctx) {
+  if (r.status === 'only-bill') {
+    const c = r.billCols;
+    const motochaku = pickCol(c, ['元着', '元払/着払', '支払区分', '運賃区分']);
+    if (motochaku && /^着/.test(motochaku.value.normalize('NFKC')) || anyCellIncludes(c, ['着払'])) {
+      const basis = motochaku && /^着/.test(motochaku.value) ? `${motochaku.header}＝${motochaku.value}` : '「着払」の記載あり';
+      return { reason: '着払', basis, level: '高' };
+    }
+    const zei = pickCol(c, ['税区分']);
+    if ((zei && zei.value === '非課税') || anyCellIncludes(c, ['EMS'])) {
+      return { reason: 'EMS', basis: zei && zei.value === '非課税' ? '税区分＝非課税' : '「EMS」の記載あり', level: '高' };
+    }
+    const charter = anyCellIncludes(c, ['チャーター', 'ﾁｬｰﾀｰ', 'チャータ', '貸切']);
+    if (charter) return { reason: 'ﾁｬｰﾀｰ', basis: `${charter.header}に「${charter.value}」`, level: '高' };
+    // 西濃：備考1が「K」＝チャーター（8月 7086090524で確認済み）
+    const b1 = pickCol(c, ['備考1']);
+    if (b1 && b1.value.normalize('NFKC') === 'K') {
+      return { reason: 'ﾁｬｰﾀｰ', basis: '備考1＝K', level: '高' };
+    }
+    // 運賃0円で諸料金だけの行 ＝ 館内配送料が後から請求されたもの（8月 8033989391／392で確認済み）
+    const unchin = pickCol(c, ['運賃']), shoryo = pickCol(c, ['諸料金']);
+    if (unchin && shoryo && parseAmount(unchin.value) === 0 && (parseAmount(shoryo.value) || 0) > 0) {
+      return { reason: '館内配送料', basis: `運賃0円・諸料金のみ（出荷日${formatShipDate(r.billShipDate) || '—'}）`, level: '高' };
+    }
+    // 出荷日が請求対象月より前 → 前月に出荷した分の追加請求
+    const d = toMMDD(r.billShipDate);
+    if (d !== null && ctx.mainMonth !== null && Math.floor(d / 100) !== ctx.mainMonth && Math.floor(d / 100) === (ctx.mainMonth === 1 ? 12 : ctx.mainMonth - 1)) {
+      return { reason: 'その他', other: '前月出荷分の追加請求', basis: `出荷日${formatShipDate(r.billShipDate)}`, level: '目安' };
+    }
+    // 西濃：届け先名（備考2）が空で、備考3に店所名がある → 他の営業所から会社宛てに送られた伝票
+    // （8月 9556024205＝誤配送の返送で確認済み。引取など別の理由もありうるので確度は「目安」）
+    const b2 = pickCol(c, ['備考2']), b3 = pickCol(c, ['備考3']);
+    if (b2 && b2.value === '' && b3 && b3.value !== '') {
+      const v3 = b3.value.normalize('NFKC');
+      if (parseAmount(v3) === null && v3 !== '@' && !v3.includes('燃料サーチャージ')) {
+        // 8月の実例：着地名が「酒田市」→ 着払（6360742852／6361195953）、それ以外の地名 → 返送（9556024205）
+        const place = pickCol(c, ['着地名', '発地名']);
+        if (place && place.value.includes('酒田')) {
+          return { reason: '着払', basis: `${b3.value}発・着地名「${place.value}」（元着は「元」表記）`, level: '目安' };
+        }
+        return { reason: '返送', basis: `${b3.value}発・届け先名なし${place && place.value ? `（${place.value}）` : ''}`, level: '目安' };
+      }
+    }
+    if (ctx.slipPrefixes.size > 0 && !ctx.slipPrefixes.has(r.norm.slice(0, 6))) {
+      return { reason: '手書き伝票', basis: '送り状の番号帯と違う番号', level: '目安' };
+    }
+    return null;
+  }
+  if (r.status === 'only-slip') {
+    const d = toMMDD((pickCol(r.slipCols, ['出荷予定日', '出荷日', '発送日', '集荷日']) || {}).value);
+    if (d !== null && ctx.billMaxDate !== null && d > ctx.billMaxDate) {
+      return { reason: 'その他', other: '翌月請求分', basis: '請求CSVの最終日より後の出荷', level: '目安' };
+    }
+    return { reason: '出荷無し', basis: '請求期間内なのに請求なし', level: '目安' };
+  }
+  return null;
+}
+function confirmGuess(id, gi) {
+  const row = states[id].rows[gi];
+  row.guessPending = false;
+  renderTable(id);
+}
+function updateGuessCount(id) {
+  const el = document.getElementById('guess-count-' + id);
+  if (!el) return;
+  const n = states[id].rows.filter(r => r.guessPending).length;
+  el.textContent = n > 0 ? `🔍 推測のまま未確認：${n}件` : '';
+}
+
 function setReason(id, gi, value) {
   const row = states[id].rows[gi];
+  row.guessPending = false;
   row.reason = value;
   if (value !== 'その他') row.reasonOther = '';
   renderTable(id);
 }
 
 function reasonText(row) {
-  if (row.status === 'matched') return '';
+  if (row.status === 'matched') return row.autoNote || '';
   if (!row.reason) return '';
-  if (row.reason === 'その他') return row.reasonOther || 'その他';
-  return row.reason;
+  const base = row.reason === 'その他' ? (row.reasonOther || 'その他') : row.reason;
+  return row.guessPending ? `${base}（推測・未確認）` : base;
 }
 
 function autoResize(el) { el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
@@ -1025,6 +1242,7 @@ function displayColCellHtml(dc, row) {
   if (dc.isAmount) {
     const num = parseAmount(raw);
     if (!num || (dc.onlyShowIfNonzero && num === 0)) return '';
+    if (dc.offsetCol) return `<span class="offset-amt" style="font-variant-numeric:tabular-nums">▲${esc(formatYen(num))}</span>`;
     return `<span style="font-variant-numeric:tabular-nums">${esc(formatYen(num))}</span>`;
   }
   const trimmed = String(raw).trim();
@@ -1122,6 +1340,9 @@ function doPrint(id) {
       <div class="pr-sum-cell"><div class="pr-sum-label">請求のみ（未着荷）</div><div class="pr-sum-val c-bill">${onlyBill}</div></div>
       <div class="pr-sum-cell"><div class="pr-sum-label">送り状のみ（未請求）</div><div class="pr-sum-val c-slip">${onlySlip}</div></div>
     </div>
+    ${carrier.offset ? (s.offsetTotal > 0
+      ? `<div class="pr-offset-row"><b>⚠ 運賃相殺あり（破損賠償金）　${esc(formatYen(s.offsetTotal))}</b>（${s.offsetCount}件）<br>相殺前（税抜）${esc(formatYen(amountSum + s.offsetTotal))} − 相殺 ${esc(formatYen(s.offsetTotal))} ＝ 請求（税抜）${esc(formatYen(amountSum))} → 送金額（税込）<b>${esc(formatYen(s.estimatedTaxedTotal))}</b></div>`
+      : `<div class="pr-offset-none">運賃相殺（破損賠償金）：なし　／　送金額（税込概算）：${esc(formatYen(s.estimatedTaxedTotal) || '—')}</div>`) : ''}
     ${bucketCols ? `<div class="pr-bucket-row">仕訳内訳　${bucketCols}</div>` : ''}
     <div class="pr-section-title">全件一覧（請求書差異 → 送り状差異 → 一致の順）</div>`;
 
@@ -1143,6 +1364,8 @@ function doPrint(id) {
         ? '<span class="pr-badge pr-badge-bill">請求のみ</span>'
         : row.status==='only-slip'
         ? '<span class="pr-badge pr-badge-slip">送り状のみ</span>'
+        : row.autoNote
+        ? '<span class="pr-badge pr-badge-matched">問題なし</span>'
         : '<span class="pr-badge pr-badge-matched">一致</span>';
       const amtText = formatYen(row.billAmount) || '—';
       const dateText = formatShipDate(row.billShipDate) || '—';
@@ -1175,6 +1398,7 @@ function doReset(id) {
   s.actualTotal = null; s.calcSumRaw = 0;
   s.estimatedTax = 0; s.estimatedTaxedTotal = 0;
   s.bucketTotals = {}; s.currentPage = 1;
+  s.offsetTotal = 0; s.offsetCount = 0;
   s.filter = 'all';
   // パネルをまるごと再生成（DOM不整合を根本から解消）
   buildPanel(id);
